@@ -1,0 +1,290 @@
+server/skills.ts
+  s_ff02127c29ea6d::t_cebfec7de92cc4 1,14,25,35,52,108,139-140,191,198,203-204,220,238,306,326-331,390,454-457,467,473-474
+server/skills.test.ts
+  s_ff02127c29ea6d::t_6466df506b5b41 21,29-30,32-35,179
+server/runStream.test.ts
+  s_d950ed38321b45::t_933efeeed1e717 23-24,36,38-39,57-84
+server/mcpConfig.ts
+  s_d6de276ebaa8dd::t_8cb8de304a91db 3,5,65,72,100,102,134-136
+index.html
+  s_26f84d4d8a038a::t_3f4e92989648dc 6-8
+LICENSE
+  s_26f84d4d8a038a::t_17b13fdbe689ff 1-21
+src/PluginManager.tsx
+  s_2c817d0b79ca6b::t_742c27c6b7e00d 32,463
+docs/skills-mcp-research.md
+  s_4b44865ed60fad::t_92592f6a78754c 1
+server/nativeModel.ts
+  s_5ca4b4eb8d8a39::t_67572465239ee1 111-113,116,137-138,175-176
+package-lock.json
+  s_26f84d4d8a038a::t_7d1f6d10d4f7f1 2,8,10
+tests/interactions.browser.mjs
+  s_4dff036b906f9e::t_44d22ccf11cb34 173
+  s_5ca4b4eb8d8a39::t_e57ed03ec14844 546-550,1038-1043,1087
+  s_c4b851bc91639f::t_284ac72357b303 69,75,114,120
+src/style.css
+  s_26f84d4d8a038a::t_d3ebc10361241d 150-153,158
+server/mcp.ts
+  s_d6de276ebaa8dd::t_0db6ca4719f483 1,3,253-254
+README.md
+  s_26f84d4d8a038a::t_5832507de811da 17,28-35,52-58,77
+.gitignore
+  s_26f84d4d8a038a::t_442de135a522ec 1-10,12-13,15-16,19-27
+server/claude.test.ts
+  s_2dd869885116a7::t_e695d095f70868 300,302-303,314-315
+src/Threads.tsx
+  s_902afad4314f89::t_664b1cd0983709 1,38,70-87,94-95
+server/claude.ts
+  s_2dd869885116a7::t_c936b9e9d12789 65,68,130,213,317,609
+  s_5ca4b4eb8d8a39::t_476d1a2711367a 348-349
+src/Messages.tsx
+  s_5ca4b4eb8d8a39::t_a42a9511896ff9 47,88
+server/claudePreferences.test.ts
+  s_2dd869885116a7::t_8fd3f23754a527 1-50,55-80,88-93
+server/nativeModelFiles.ts
+  s_5ca4b4eb8d8a39::t_36a51ec2387aba 214-215
+  s_c4eec7797fd1ca::t_312d05328649a0 165
+server/gitBranches.ts
+  s_49c420b61fd3eb::t_eb71adf96f5055 65,80-81,209,212
+server/mcpRegistry.ts
+  s_d6de276ebaa8dd::t_75ac60963d6cd1 51,92,118,120,127,130
+src/ModelSettings.tsx
+  s_5ca4b4eb8d8a39::t_b371de1337bab3 38,164,823,968
+server/skillsFiles.ts
+  s_ff02127c29ea6d::t_ade2a7c3e6b103 109-110,133,147,154,221,237,239,243,270,285,300-304
+tests/files.test.ts
+  s_49c420b61fd3eb::t_42fe9e9de832f8 4,12,16,72-73,225-230,242-244,253
+.nvmrc
+  s_26f84d4d8a038a::t_ae9c3f883f695c 1
+src/Composer.tsx
+  s_5ca4b4eb8d8a39::t_9a77bfdfe22f1f 23,88,362,800
+server/nativeSettingsJson.ts
+  s_b5071e2fa7724b::t_c667a75b75ddfe 24,54-59,105
+  s_c4eec7797fd1ca::t_797f3ef5b64598 52,163
+server/nativeCredential.ts
+  s_26f84d4d8a038a::t_f0a8a168653e89 52
+server/nativeFiles.test.ts
+  s_c4eec7797fd1ca::t_b7e603407735fd 158
+server/files.ts
+  s_49c420b61fd3eb::t_3e896f985e3b37 7,364,384
+server/claudePreferences.ts
+  s_2dd869885116a7::t_956312b5585c64 1-5,12-17,24-31,36-62,65-69
+docs/configuration.md
+  s_26f84d4d8a038a::t_28a7d4f9847cff 9,42
+shared/claude.ts
+  s_5ca4b4eb8d8a39::t_6b8e838949dc22 37,59,79-94,144
+CONTRIBUTING.md
+  s_cf3f2579b31667::t_2462b2217fa876 1-30,46-62
+src/turn.css
+  s_5ca4b4eb8d8a39::t_975c6c4589177b 212,264-303
+src/claudeRuntime.ts
+  s_5ca4b4eb8d8a39::t_ab97ecd916ae6e 52-56,226,491,493,497,544,568-569,613,617-618,620,644,668,705-706,738-741,768,787,927,929
+shared/files.ts
+  s_49c420b61fd3eb::t_b66505832bb195 37-55
+src/TurnSummary.tsx
+  s_5ca4b4eb8d8a39::t_dc8aa7c736ba7d 314,353,365,400,402-428
+src/models.ts
+  s_5ca4b4eb8d8a39::t_ad2f53dc829184 149,157,179,311-312,325
+server/nativeFiles.ts
+  s_c4eec7797fd1ca::t_f8479155d59910 83-84,102-109,112-115,121-124,137,172,192
+src/sky.css
+  s_9ef172b5f914d3::t_aa942818a524ca 1-12,14-53,55,62-76,93-136
+shared/mcp.ts
+  s_d6de276ebaa8dd::t_095a3278ff283e 20
+src/App.tsx
+  s_26f84d4d8a038a::t_2287dd5db8ab8b 69,235,247,748
+  s_902afad4314f89::t_404c7a930f6e73 1,120,531-544,789
+src/Landscape.tsx
+  s_9ef172b5f914d3::t_f6cb3e62f0bc02 49,58-69,123-129,131-143
+server/index.ts
+  s_26f84d4d8a038a::t_611e5f1d210f76 80
+.github/workflows/ci.yml
+  s_26f84d4d8a038a::t_8b875103c7ad0e 1-24
+server/nativeModel.test.ts
+  s_c4eec7797fd1ca::t_af6f0b47c829d0 53,56
+src/Chat.tsx
+  s_5ca4b4eb8d8a39::t_4e4259c3169a6a 104,263
+server/claudeMessages.ts
+  s_5ca4b4eb8d8a39::t_5d9cf0b910eb55 110,130,162,211,220-222,250,252-261,263-269,330,386-387,396
+tests/claude.browser.mjs
+  s_26f84d4d8a038a::t_fd73a7ed16f665 266,290-291,298-299
+  s_2723a276200600::t_3616ccd0921167 932-933,935,956-957,967,970,998
+  s_5ca4b4eb8d8a39::t_874a22b80bba6c 916-918,922-924,926,939-941,984,1076-1079,1148,1335,1354
+  s_c14b72b3bfcb37::t_a5038b809f6d57 37-38,82,87,1270-1271
+tests/native-cli.browser.mjs
+  s_d6ec90ffcb0552::t_5d7244c6090c22 1-30,34-37,39-53,56,70-73,75-81,84-88,93,101-104,106-111,113,115,118,121,123,128-129,136-138,140-142,145,147-149,155,178,194,198-203,205,224,247,252-260
+package.json
+  s_26f84d4d8a038a::t_a747dcee3265f5 2,4-5
+server/mcp.test.ts
+  s_d6de276ebaa8dd::t_a02e5bfd306776 32,84,225
+tsconfig.json
+  s_f6cbb61afb1dbf::t_71ce5ff641eb72 2-8,11-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "2f7d0a956cc893852fd57867a191620e3fb15e17",
+  "prompts": {},
+  "sessions": {
+    "s_26f84d4d8a038a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc3e-ab11-76e1-9a16-7652270a4ef0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_2723a276200600": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc3d-c413-7021-b31c-5ec150c43f25",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_2c817d0b79ca6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc4a-a6e2-71b2-b1a5-11d5906a4ceb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_2dd869885116a7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc68-5eb3-70c0-9201-8b8d87d2966b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_49c420b61fd3eb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc57-f50a-7951-a662-3bbe7f03d66f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_4b44865ed60fad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc93-ab8c-7e12-b913-af6dd7d20a01",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_4dff036b906f9e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc47-0b52-7632-858f-d212c3932ee2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_5ca4b4eb8d8a39": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb45-33c1-7392-a9eb-1afbead992dd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_902afad4314f89": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc20-9c93-70e3-a091-2ce21776bfdf",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_9ef172b5f914d3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc34-734a-7b01-8b8d-1a793d67e0d3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_b5071e2fa7724b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc78-8778-7a81-9c91-2f14b2c91d7f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_c14b72b3bfcb37": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc67-a191-7a71-b6c4-423d98b501ab",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_c4b851bc91639f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc34-8ead-7252-9ef7-292b02cc337f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_c4eec7797fd1ca": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc78-696e-77a3-88cb-2ccb638222af",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_cf3f2579b31667": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cca0-c689-7b72-a5d7-bfbb4a864323",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_d6de276ebaa8dd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc4a-8e4f-7272-b9e8-1c7c4b9a9a72",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_d6ec90ffcb0552": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc78-995e-7792-af73-c91d39c347d5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_d950ed38321b45": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc31-a9bb-7861-b4e1-ec310bd1d0ac",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_f6cbb61afb1dbf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ca95-6e27-7ca2-8945-04f2c821b999",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_ff02127c29ea6d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc4a-75a1-7b10-83d9-b36522199b74",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    }
+  }
+}
