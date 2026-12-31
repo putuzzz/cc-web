@@ -1,45 +1,47 @@
 # cc-web
 
-**在浏览器里使用本机的 Claude Code。** 打开项目，接着终端里的对话提问，在同一个页面审批命令、核对文件差异、查看用量。
+**English** · [简体中文](README.zh-CN.md)
 
-[快速开始](#快速开始) · [移动端预览](#移动端预览) · [使用指南](docs/usage.md) · [模型与配置](docs/configuration.md) · [数据与权限](SECURITY.md) · [参与开发](CONTRIBUTING.md)
+**Use Claude Code in your browser.** Pick up a session you started in the terminal, approve tool calls, review code changes, and track usage from one place.
+
+[Quick start](#quick-start) · [Mobile preview](#mobile-preview) · [Common tasks](#common-tasks) · [Startup options](#startup-options) · [Troubleshooting](#troubleshooting) · [Contributing](CONTRIBUTING.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-dark.png">
-  <img src="docs/images/desktop.png" alt="cc-web 桌面端首页，左侧按项目展示对话历史，中间是像素插画、问候语和任务输入框">
+  <img src="docs/images/desktop.png" alt="The cc-web desktop home screen with conversations grouped by project, a pixel art landscape, and the message composer">
 </picture>
 
-[浅色首页](docs/images/desktop.png) · [深色首页](docs/images/desktop-dark.png) · [执行记录](docs/images/conversation.png) · [模型管理](docs/images/providers.png)
+[Light theme](docs/images/desktop.png) · [Dark theme](docs/images/desktop-dark.png) · [Tool activity](docs/images/conversation.png) · [Model settings](docs/images/providers.png)
 
-截图使用示例项目、对话和用量数据。cc-web 是独立的社区项目，与 Anthropic 无隶属关系。
+cc-web is an independent community project unaffiliated with Anthropic. The interface and detailed guides are currently in Simplified Chinese. Screenshots use sample projects, conversations, and usage data.
 
-## 移动端预览
+## Mobile preview
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/compact.png">
-    <img width="32%" src="docs/images/mobile-home.png" alt="移动端首页，像素插画、问候语和任务输入框">
+    <img width="32%" src="docs/images/mobile-home.png" alt="Mobile home screen with a greeting and message composer">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/conversation-compact.png">
-    <img width="32%" src="docs/images/mobile-conversation.png" alt="移动端对话，展开本轮修改的文件和增删行数">
+    <img width="32%" src="docs/images/mobile-conversation.png" alt="Mobile conversation showing changed files and line counts">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/approval-compact.png">
-    <img width="32%" src="docs/images/mobile-approval.png" alt="移动端审批，确认写入前核对代码差异">
+    <img width="32%" src="docs/images/mobile-approval.png" alt="Mobile approval prompt showing a proposed code change">
   </picture>
 </p>
 
-[移动端首页](docs/images/mobile-home.png) · [移动端对话](docs/images/mobile-conversation.png) · [移动端审批](docs/images/mobile-approval.png) · [对话侧栏](docs/images/history-mobile.png) · [模型管理](docs/images/providers-compact.png) · [用量明细](docs/images/usage-compact.png)
+[Home](docs/images/mobile-home.png) · [Conversation](docs/images/mobile-conversation.png) · [Approval](docs/images/mobile-approval.png) · [Sidebar](docs/images/history-mobile.png) · [Models](docs/images/providers-compact.png) · [Usage](docs/images/usage-compact.png)
 
-## 快速开始
+## Quick start
 
-### 1. 准备环境
+### 1. Check your environment
 
-- 安装 [Node.js](https://nodejs.org/) 和 npm。推荐 Node.js **22.20 或更高版本**，可使用在线搜索和安装技能等功能。基础功能最低要求 22.13。
-- 按[官方安装指南](https://code.claude.com/docs/en/setup)安装 Claude Code CLI。推荐 **2.1.352 或更高版本**，以便读取实时上下文用量。查看和切换 Git 分支还需要 Git。
+- Install [Node.js](https://nodejs.org/) and npm. We recommend **Node.js 22.20 or later** for online skill search and installation. Core features require at least 22.13.
+- Install the Claude Code CLI using the [official setup guide](https://code.claude.com/docs/en/setup). We recommend **2.1.352 or later** for live context usage. Install Git if you want to inspect or switch branches.
 
-在准备启动 cc-web 的终端中检查版本。
+Check the versions in the terminal where you'll start cc-web.
 
 ```sh
 node --version
@@ -47,17 +49,24 @@ npm --version
 claude --version
 ```
 
-根据你使用的模型服务，选择一种连接方式。
+Choose one way to connect to a model.
 
-| 连接方式 | 准备工作 |
+| Connection | What to do |
 | --- | --- |
-| 本机已有可用配置 | 沿用 Claude Code 的默认模型。可用 `claude auth status` 检查原生认证状态 |
-| Anthropic API | 首次使用请按 [Agent SDK 快速入门](https://code.claude.com/docs/en/agent-sdk/quickstart)获取 API 密钥。在同一终端设置 `ANTHROPIC_API_KEY` 后再启动服务。请勿把密钥写入源码 |
-| 其他服务商或本地模型 | 先启动 cc-web，再在页面中配置兼容 Anthropic Messages 的服务地址和模型 ID。详见[模型管理](docs/configuration.md#模型管理) |
+| Existing Claude Code setup | Keep your default model. Run `claude auth status` to check the CLI's authentication status. |
+| Anthropic API | Follow the [Agent SDK quickstart](https://code.claude.com/docs/en/agent-sdk/quickstart) to get a key. Set `ANTHROPIC_API_KEY` in the same terminal before starting cc-web. Keep the key out of source control. |
+| Another provider or a local model | Start cc-web, then enter an Anthropic Messages-compatible endpoint and a model ID. See [model settings](docs/configuration.md#模型管理). |
 
-### 2. 安装并启动
+### 2. Install and run
 
-克隆本仓库，或从 GitHub 的 **Code → Download ZIP** 下载并解压。在包含 `package.json` 的项目根目录运行以下命令。
+Clone the repository and enter the project directory.
+
+```sh
+git clone https://github.com/putuzzz/cc-web.git
+cd cc-web
+```
+
+You can also select **Code → Download ZIP** on GitHub and extract the archive. From the directory containing `package.json`, run the following commands.
 
 ```sh
 npm ci
@@ -65,69 +74,72 @@ npm run build
 npm start
 ```
 
-打开 **[http://127.0.0.1:5173](http://127.0.0.1:5173)**，保持终端运行。按 `Ctrl+C` 停止服务。下次直接运行 `npm start`，更新源码后重新安装依赖并构建。
+Open **[http://127.0.0.1:5173](http://127.0.0.1:5173)** and leave the terminal running. Press `Ctrl+C` to stop the server. Next time, run `npm start`. After updating the source, run `npm ci` and `npm run build` again before starting.
 
-> **仅供本机单人使用。** 打开项目可能加载该目录的钩子和 MCP 服务。Claude Code 可以按权限规则执行命令、改写文件。只打开可信目录，请勿向公网或局域网转发端口。移动端截图展示的是响应式布局，服务仅允许本机访问。
+> **For one user on one machine.** Opening a project can load its hooks and MCP servers. Claude Code can run commands and edit files according to your permission settings. Only open trusted directories. The mobile screenshots show the responsive layout. The server listens on the local machine only. Do not expose it to a LAN or the public internet.
 
-### 3. 选择项目，开始对话
+### 3. Open a project and start a conversation
 
-1. 默认打开启动服务时所在的目录。可以直接试用 cc-web 源码目录，也可以点击「左上角项目名 → 打开其他项目」，输入可信目录的绝对路径，再点「打开项目」。macOS 还可使用「选择文件夹」。
-2. 使用默认模型时直接提问。需要添加服务商时，进入「设置 → 模型管理 → 服务商」，填写连接信息与模型 ID，测试连接后选择「保存并使用」。
-3. 保留默认权限，先发送一个只读任务。如果出现工具审批，核对命令、路径和操作范围后再决定是否允许。
+1. cc-web opens the directory where you started the server. Try the cc-web repository itself, or click the project name in the upper left and choose **Open another project** (打开其他项目). Enter an absolute path and select **Open project** (打开项目). On macOS, you can also use the folder picker (选择文件夹).
+2. If your default model is ready, start typing. To add a provider, type `/model` and open **Providers** (服务商). Enter the connection details and model ID. Select **Test connection** (测试连接), then **Save and use** (保存并使用).
+3. Keep the default permissions for your first task. If a tool requests approval, review the command, file paths, and scope before allowing it.
 
-在 cc-web 仓库里，可以试试这条消息。
+Try this read-only request in the cc-web repository.
 
-> 请阅读 README.md 和 package.json，告诉我如何启动项目和运行测试。不要修改文件。
+> Read README.md and package.json. How do I start the app and run the tests? Leave all files unchanged.
 
-模型调用可能向所选服务商发送代码和上下文并产生费用。**切换模型默认会同步到当前项目的 `.claude/settings.local.json`。** 自定义服务商的密钥以明文保存在本机，详见[存储位置与恢复方法](SECURITY.md)。
+Model calls may send code and conversation context to your selected provider and incur charges. **Switching models updates the current project's `.claude/settings.local.json` by default.** cc-web stores custom provider keys in plain text in `~/.claude-code-desk/providers.json`. See [data storage and recovery](SECURITY.md) before removing local data.
 
-## 常用操作
+## Common tasks
 
-| 想做什么 | 在哪里操作 |
+| Task | How to do it |
 | --- | --- |
-| 继续之前的任务 | 侧栏按「当前项目」和「全部对话」分组。用 `⌘K` 或 `Ctrl+K` 搜索，打开已有会话继续提问 |
-| 给出精确上下文 | 输入 `@` 引用文件，选中文本引用消息，拖入图片或代码，输入 `/` 查找命令 |
-| 比较两种解法 | 编辑提问或重新生成回复，用箭头切换对话分支。各分支共享项目文件，切换对话不会回滚代码 |
-| 核对工具执行结果 | 展开执行过程，查看审批和本轮文件变更。在 Git 面板查看工作区差异或切换分支 |
-| 管理模型和扩展 | 从输入框调整推理强度、扩展思考和权限。用 `/model`、`/skills`、`/mcp`、`/plugins` 打开管理界面 |
-| 查看费用 | 展开回复下方的用量，查看缓存命中率、本轮及当前分支累计费用。可[自定义费率](docs/configuration.md#费用估算)，实际金额以服务商账单为准 |
+| Resume a session | Browse the current project or all conversations in the sidebar. Press `⌘K` or `Ctrl+K` to search. |
+| Add context | Type `@` to reference files, select text to quote it, drag in images or source files, or type `/` to find commands. |
+| Compare approaches | Edit a prompt or regenerate a reply, then use the arrows to switch conversation branches. Branches share the same working directory. Switching conversations does not undo file changes. |
+| Review changes | Expand tool activity to inspect requests and results. Open the file summary for changes in that turn, or use the Git panel to inspect the working tree and switch branches. |
+| Manage models and extensions | Adjust reasoning effort, extended thinking, and permissions in the composer. Use `/model`, `/skills`, `/mcp`, or `/plugins` to manage each feature. |
+| Check costs | Expand usage below a reply to see the cache hit rate and estimated costs for the turn and the current branch. You can [set custom rates](docs/configuration.md#费用估算). Check your provider's bill for actual charges. |
 
-完整操作、快捷键和 CLI 专属命令见[使用指南](docs/usage.md)。
+See the [user guide](docs/usage.md) for keyboard shortcuts, more workflows, and commands that require the CLI.
 
-![cc-web 示例项目中，Claude Code 请求编辑文件，审批卡片展示修改前后的代码](docs/images/approval.png)
+![A Claude Code approval prompt showing the proposed edit to SearchBox.tsx before it is applied](docs/images/approval.png)
 
-## 启动选项
+## Startup options
 
-以下选项均可省略。请通过终端环境变量传入，服务端不会自动从 `.env` 加载这些启动选项。
+Set these optional environment variables in your shell. The server does not automatically load them from a `.env` file.
 
-| 变量 | 默认值与用途 |
+| Variable | Default and behavior |
 | --- | --- |
-| `CLAUDE_WORKSPACE` | 默认是启动目录。指定已存在的项目路径，只改变初始项目，不限制 Claude Code 的文件访问范围 |
-| `CLAUDE_CODE_PATH` | 默认从系统路径查找 `claude`。找不到时指定可执行文件的绝对路径 |
-| `PORT` | 默认 `5173`。端口占用时可改为其他空闲端口 |
-| `CLAUDE_CONFIG_DIR` | 可覆盖 Claude Code 配置目录。不会移动 cc-web 的服务商文件和备份 |
+| `CLAUDE_WORKSPACE` | Defaults to the directory where you started cc-web. Set it to an existing project directory. It selects the initial project without restricting Claude Code's file access. |
+| `CLAUDE_CODE_PATH` | By default, cc-web looks for `claude` on your `PATH`. Set this to the absolute path of the executable if needed. |
+| `PORT` | Defaults to `5173`. Choose another available port if it's in use. |
+| `CLAUDE_CONFIG_DIR` | Overrides the Claude Code configuration directory. cc-web keeps its provider files and backups in their original location. |
 
-例如，在 macOS 或 Linux 上从 cc-web 根目录启动，直接打开另一个项目。请替换示例路径。
+On macOS or Linux, run this from the cc-web directory to open another project on port 5180. Replace the example path with your project directory.
 
 ```sh
 CLAUDE_WORKSPACE="/absolute/path/to/project" PORT=5180 npm start
 ```
 
-在 PowerShell 中可先运行 `$env:PORT = "5180"`，再运行 `npm start`。修改端口后访问 [http://127.0.0.1:5180](http://127.0.0.1:5180)。
+In PowerShell, run `$env:PORT = "5180"` followed by `npm start`. Open [http://127.0.0.1:5180](http://127.0.0.1:5180) after changing the port.
 
-## 常见问题
+## Troubleshooting
 
-**能直接打开 `dist/index.html` 或部署到 GitHub Pages 吗？**  
-需要运行本地 Node.js 服务。浏览器通过它读取项目和会话、调用 CLI、处理审批。单独托管静态文件无法提供这些能力。
+**Can I open `dist/index.html` directly or host it on GitHub Pages?**
 
-**页面能打开，但模型没有响应怎么办？**  
-点击左下角的版本信息并刷新状态。在同一终端运行 `claude --version`，使用原生认证时再检查 `claude auth status`。自定义服务商要单独测试连接，核对地址、密钥和模型 ID。仅提供 OpenAI Chat Completions 接口的地址无法直接使用。
+cc-web requires the local Node.js server to read project files and sessions, run the CLI, and handle approvals. Static hosting alone cannot provide these features.
 
-**重启后提示本地连接已失效，或页面仍显示旧版？**  
-刷新页面以获取新连接。生产模式读取 `dist/`，修改源码后先运行 `npm run build` 再重启。开发时可直接使用 `npm run dev`。
+**The page loads, but the model doesn't respond. What should I check?**
 
-## 开发与许可
+Click the CLI version in the lower left and refresh its status (刷新状态). Run `claude --version` in the same shell and check `claude auth status` if you use the CLI's authentication. For a custom provider, test the connection and verify its endpoint, key, and model ID. An endpoint that only supports OpenAI Chat Completions cannot be used directly.
 
-前端使用 React、TypeScript 和 [assistant-ui](https://github.com/assistant-ui/assistant-ui)，本地 Express 服务通过 [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/typescript) 对接 Claude Code。参见[代码结构、开发和测试](CONTRIBUTING.md)及[界面回归清单](docs/workbench.md)。
+**Why do I see a disconnected session or an old build after restarting?**
 
-cc-web 自有代码采用 [MIT 许可证](LICENSE)，署名 **cc-web contributors**。Claude Code 和 [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview#license-and-terms) 遵循各自的使用条款。服务商图标来自 [Lobe Icons](https://github.com/lobehub/lobe-icons)，保留[原许可声明](public/providers/LICENSE.txt)。
+Refresh the page to reconnect. Production mode serves `dist/`, so run `npm run build` after source changes and restart the server. For development, use `npm run dev`.
+
+## Development and license
+
+The frontend uses React, TypeScript, and [assistant-ui](https://github.com/assistant-ui/assistant-ui). A local Express server connects to Claude Code through the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/typescript). See the [contributing guide](CONTRIBUTING.md) for the project structure and test commands, and the [UI regression checklist](docs/workbench.md) for interaction tests.
+
+The original cc-web code is available under the [MIT License](LICENSE). Copyright © 2026 cc-web contributors. Claude Code and the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview#license-and-terms) are subject to their respective terms. Provider icons come from [Lobe Icons](https://github.com/lobehub/lobe-icons) and retain their [original license](public/providers/LICENSE.txt).

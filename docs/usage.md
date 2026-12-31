@@ -1,6 +1,6 @@
 # 使用 cc-web
 
-[返回首页](../README.md) · [模型与配置](configuration.md) · [数据与权限](../SECURITY.md)
+[返回中文首页](../README.zh-CN.md) · [模型与配置](configuration.md) · [数据与权限](../SECURITY.md)
 
 点击左上角项目名切换工作目录。先确认路径，再新建或恢复对话。以下快捷键以 macOS 为例，Windows 和 Linux 可用 Ctrl 替代 ⌘。
 

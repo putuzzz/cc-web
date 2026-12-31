@@ -1,6 +1,6 @@
 # 数据与权限
 
-[返回首页](README.md) · [模型与设置](docs/configuration.md) · [使用指南](docs/usage.md)
+[返回中文首页](README.zh-CN.md) · [模型与设置](docs/configuration.md) · [使用指南](docs/usage.md)
 
 cc-web 面向同一台电脑上的单个用户。服务监听 `127.0.0.1`，检查请求来源和入口页面下发的会话 Cookie。服务重启后请刷新页面。它没有多用户身份验证和权限隔离，请勿通过反向代理、隧道或端口转发分享服务。
 

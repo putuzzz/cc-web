@@ -1,6 +1,6 @@
 # 参与 cc-web 开发
 
-cc-web 是 Claude Code 的本地图形界面。欢迎提交问题、改进文档、补充测试或修复代码。使用说明见 [README](README.md)。
+cc-web 是 Claude Code 的本地图形界面。欢迎提交问题、改进文档、补充测试或修复代码。使用说明见[中文 README](README.zh-CN.md)。
 
 ## 本地开发
 
