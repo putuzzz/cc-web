@@ -1,0 +1,21 @@
+README.md
+  s_26f84d4d8a038a::t_fb073e17100ce4 7,101-102,109-143
+README.zh-CN.md
+  s_26f84d4d8a038a::t_58b58201bb01b7 7,101-102,109-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "c54c6c35fbd76985d0c3e75e4c109657fa9eade3",
+  "prompts": {},
+  "sessions": {
+    "s_26f84d4d8a038a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc3e-ab11-76e1-9a16-7652270a4ef0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    }
+  }
+}
