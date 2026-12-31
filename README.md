@@ -168,7 +168,7 @@ cc-web requires the local Node.js server to read project files and sessions, run
 
 **The page loads, but the model doesn't respond. What should I check?**
 
-Click the CLI version in the lower left and refresh its status (刷新状态). Run `claude --version` in the same shell and check `claude auth status` if you use the CLI's authentication. For a custom provider, test the connection and verify its endpoint, key, and model ID. An endpoint that only supports OpenAI Chat Completions cannot be used directly.
+Click the cc-web version at the bottom of the sidebar and select **Refresh status** (刷新状态). The panel shows the Claude Code CLI version and connection status. Run `claude --version` in the same shell and check `claude auth status` if you use the CLI's authentication. For a custom provider, test the connection and verify its endpoint, key, and model ID. An endpoint that only supports OpenAI Chat Completions cannot be used directly.
 
 **Why do I see a disconnected session or an old build after restarting?**
 

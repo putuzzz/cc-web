@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test'
 import assert from 'node:assert/strict'
+import pkg from '../package.json' with { type: 'json' }
 // Browser-only fixtures for timing-sensitive actions. No model or project data
 // leaves the page, even when the test deliberately tries to submit.
 const project = { id: 'demo', name: 'projectX-very-long-multilingual-版本面板', path: '/workspace/projectX' }
@@ -646,13 +647,20 @@ export async function testInteractions(browser, origin) {
   await expect(recent).toHaveCount(sessions.length)
   console.log('✓ Both sections share pin changes and fold independently')
 
-  const client = p.getByRole('button', { name: /查看运行状态/ })
+  const client = p.locator('.client-info')
+  async function checkClientVersions() {
+    await expect(client).toBeVisible()
+    await expect(client).toContainText(`cc-web v${pkg.version}`, { useInnerText: true })
+    await expect(client).toContainText('Claude Code v2.1.352', { useInnerText: true })
+    await expect(client).toHaveAccessibleName(/CLI 就绪.*查看运行状态/)
+  }
   const statusCard = p.getByRole('dialog', { name: 'Claude Code 运行状态' })
   const refreshes = []
   p.on('request', (req) => {
     const url = new URL(req.url())
     if (url.searchParams.get('refresh') === '1') refreshes.push(url.pathname)
   })
+  await checkClientVersions()
   await client.focus()
   await p.keyboard.press('Enter')
   await expect(statusCard).toContainText('claude-sonnet-4-6')
@@ -667,6 +675,7 @@ export async function testInteractions(browser, origin) {
   await btn('刷新状态').click()
   await expect.poll(() => refreshes.slice().sort()).toEqual(['/api/bootstrap', '/api/claude/capabilities'])
   await expect(btn('刷新状态')).toBeEnabled()
+  await checkClientVersions()
   await p.keyboard.press('Escape')
   await expect(client).toBeFocused()
   await client.click()
@@ -695,6 +704,7 @@ export async function testInteractions(browser, origin) {
   await expect(recent).toHaveCount(sessions.length)
   await p.setViewportSize({ width: 667, height: 320 })
   await btn('展开侧栏').click()
+  await checkClientVersions()
   await client.click()
   await expect(statusCard).toBeInViewport({ ratio: 1 })
   await expect(statusActions).toHaveText(['刷新状态'])

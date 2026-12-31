@@ -22,6 +22,7 @@ import {
   SquarePen,
   Sun,
 } from 'lucide-react'
+import { name as appName } from '../package.json'
 import {
   api,
   Drawer,
@@ -66,7 +67,6 @@ import Chat, { ClaudeProvider } from './Chat'
 import { useThreadList, RecentList, RenameForm, ThreadMenu, ThreadResults } from './Threads'
 const ExtensionManager = lazy(() => import('./ExtensionManager'))
 const Files = lazy(() => import('./Files'))
-const appName = 'cc-web'
 type View = { key: number; draft?: string; initial?: string; fork: boolean; focusPoint?: BranchPoint }
 const searchScopes = { all: '全部对话', project: '当前项目', pinned: '已置顶', body: '项目正文' }
 type SearchScope = keyof typeof searchScopes

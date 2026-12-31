@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ChevronRight, ChevronUp, RefreshCw } from 'lucide-react'
+import { name as appName, version as appVersion } from '../package.json'
 import type { Capabilities } from '../shared/claude'
 import type { Project, WorkspaceInfo } from '../shared/workspace'
 import type { ModelControls } from './models'
@@ -35,11 +36,11 @@ export function ClientStatus({
 }) {
   const [refreshing, setRefreshing] = useState(false)
   const checking = refreshing || loading
-  const version = info.version || caps?.version
-  const client = 'Claude Code' + (version ? ' v' + version : '')
+  const cliVersion = info.version || caps?.version
+  const client = 'Claude Code' + (cliVersion ? ' v' + cliVersion : '')
   const { active, unavailable } = models
   const login = !unavailable && !active.provider && info.loggedIn === false
-  const ready = !!version && !problem && !unavailable && !login
+  const ready = !!cliVersion && !problem && !unavailable && !login
   const state = problem
     ? '检查连接'
     : unavailable
@@ -70,13 +71,15 @@ export function ClientStatus({
       button={
         <button
           className="client-info"
-          title="查看运行状态"
-          aria-label={client + '，' + label + '，查看运行状态'}
+          title={label + ' · 查看运行状态'}
+          aria-label={`${appName} v${appVersion}，${client}，${label}，查看运行状态`}
         >
-          <span>Claude Code{version && <span className="client-version"> v{version}</span>}</span>
+          <span>
+            {appName} <span className="client-version">v{appVersion}</span>
+          </span>
           <small>
             <span className={'dot ' + (ready ? 'online' : '')} />
-            {label}
+            <span>{ready ? client : label}</span>
           </small>
           <ChevronUp aria-hidden="true" />
         </button>
@@ -85,7 +88,9 @@ export function ClientStatus({
       {(close) => (
         <>
           <div className="status-heading">
-            <strong>运行状态</strong>
+            <strong className="trim" title={client}>
+              {client}
+            </strong>
             <span role="status">
               <span className={'dot ' + (ready ? 'online' : '')} />
               {checking ? '检查中…' : state}

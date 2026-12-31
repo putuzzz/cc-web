@@ -168,7 +168,7 @@ CLAUDE_WORKSPACE="/absolute/path/to/project" PORT=5180 npm start
 
 **页面能打开，但模型没有响应怎么办？**
 
-点击左下角的版本信息并刷新状态。在同一终端运行 `claude --version`，使用原生认证时再检查 `claude auth status`。自定义服务商要单独测试连接，核对地址、密钥和模型 ID。仅提供 OpenAI Chat Completions 接口的地址无法直接使用。
+点击侧栏左下角的 cc-web 版本号，在弹窗中查看 Claude Code 版本和连接状态，点击「刷新状态」。在同一终端运行 `claude --version`，使用原生认证时再检查 `claude auth status`。自定义服务商要单独测试连接，核对地址、密钥和模型 ID。仅提供 OpenAI Chat Completions 接口的地址无法直接使用。
 
 **重启后提示本地连接已失效，或页面仍显示旧版？**
 
