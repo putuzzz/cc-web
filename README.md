@@ -80,8 +80,8 @@ Open **[http://127.0.0.1:5173](http://127.0.0.1:5173)** and leave the terminal r
 
 ### 3. Open a project and start a conversation
 
-1. cc-web opens the directory where you started the server. Try the cc-web repository itself, or click the project name in the upper left and choose **Open another project** (打开其他项目). Enter an absolute path and select **Open project** (打开项目). On macOS, you can also use the folder picker (选择文件夹).
-2. If your default model is ready, start typing. To add a provider, type `/model` and open **Providers** (服务商). Enter the connection details and model ID. Select **Test connection** (测试连接), then **Save and use** (保存并使用).
+1. cc-web opens the directory where you started the server. Try the cc-web repository itself, or click the project name in the upper left and choose **Open another project**. Enter an absolute path and select **Open project**. On macOS, you can also use the folder picker.
+2. If your default model is ready, start typing. To add a provider, type `/model` and open **Providers**. Enter the connection details and model ID. Select **Test connection**, then **Save and use**.
 3. Keep the default permissions for your first task. If a tool requests approval, review the command, file paths, and scope before allowing it.
 
 Try this read-only request in the cc-web repository.
@@ -112,20 +112,20 @@ Use a **skill** to give Claude reusable instructions, such as your team's code r
 
 ### Manage skills
 
-Open **Skills** (技能) in the sidebar or send `/skills` on its own.
+Open **Skills** in the sidebar or send `/skills` on its own.
 
-1. **Find a skill.** Search [skills.sh](https://skills.sh) under **Discover skills** (发现技能), or select **Import** (导入) to load a Git repository or local folder.
+1. **Find a skill.** Search [skills.sh](https://skills.sh) under **Discover skills**, or select **Import** to load a Git repository or local folder.
 2. **Preview and install.** Select one or more skills. Review their source, files, and destination before installing them in the current project (`.claude/skills/`) or for your account across all projects.
-3. **Run a skill.** In **My skills** (我的技能), select an available skill to insert its slash command. The controls next to it let you allow automatic use, require manual invocation, expose only its name, or disable it. These settings apply only to the current project, even for personal skills.
+3. **Run a skill.** In **My skills**, select an available skill to insert its slash command. The controls next to it let you allow automatic use, require manual invocation, expose only its name, or disable it. These settings apply only to the current project, even for personal skills.
 4. **Review updates.** Check for updates and review file changes before applying them. You can update or uninstall a skill here only if cc-web installed it and its files have no local edits.
 
 ### Manage MCP servers
 
-Open **MCP servers** (MCP 服务) in the sidebar or send `/mcp` on its own.
+Open **MCP servers** in the sidebar or send `/mcp` on its own.
 
-1. **Add a server.** Search the official MCP Registry under **Discover servers** (发现服务). To configure one manually, select **Add** (添加) and enter a remote URL or a local command (stdio). You can also paste JSON for one server or import up to 10 at once with an `mcpServers` object.
+1. **Add a server.** Search the official MCP Registry under **Discover servers**. To configure one manually, select **Add** and enter a remote URL or a local command (stdio). You can also paste JSON for one server or import up to 10 at once with an `mcpServers` object.
 2. **Choose a scope.** By default, the connection is private to you in the current project. You can also use it across all your projects or share it with the team through the project's `.mcp.json`. Review the configuration before confirming.
-3. **Check the connection.** Under **Configured** (已配置), open a server to check its status and available tools. Where supported, you can sign in, reconnect, enable or disable the server, edit its configuration, or remove it. For a server supplied by a plugin, manage the plugin through `/plugins`.
+3. **Check the connection.** Under **Configured**, open a server to check its status and available tools. Where supported, you can sign in, reconnect, enable or disable the server, edit its configuration, or remove it. For a server supplied by a plugin, manage the plugin through `/plugins`.
 
 > Only install skills and connect servers you trust. Saving an MCP configuration can download and run a local program. In a shared `.mcp.json`, reference secrets with environment variables such as `${TOKEN}`. Keep the actual values out of Git.
 
@@ -168,7 +168,7 @@ cc-web requires the local Node.js server to read project files and sessions, run
 
 **The page loads, but the model doesn't respond. What should I check?**
 
-Click the cc-web version at the bottom of the sidebar and select **Refresh status** (刷新状态). The panel shows the Claude Code CLI version and connection status. Run `claude --version` in the same shell and check `claude auth status` if you use the CLI's authentication. For a custom provider, test the connection and verify its endpoint, key, and model ID. An endpoint that only supports OpenAI Chat Completions cannot be used directly.
+Click the cc-web version at the bottom of the sidebar and select **Refresh status**. The panel shows the Claude Code CLI version and connection status. Run `claude --version` in the same shell and check `claude auth status` if you use the CLI's authentication. For a custom provider, test the connection and verify its endpoint, key, and model ID. An endpoint that only supports OpenAI Chat Completions cannot be used directly.
 
 **Why do I see a disconnected session or an old build after restarting?**
 
