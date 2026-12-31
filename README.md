@@ -4,7 +4,7 @@
 
 **Use Claude Code in your browser.** Pick up a session you started in the terminal, approve tool calls, review code changes, and track usage from one place.
 
-[Quick start](#quick-start) · [Mobile preview](#mobile-preview) · [Common tasks](#common-tasks) · [Startup options](#startup-options) · [Troubleshooting](#troubleshooting) · [Contributing](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Mobile preview](#mobile-preview) · [Common tasks](#common-tasks) · [Skills & MCP](#skills-and-mcp-servers) · [Startup options](#startup-options) · [Troubleshooting](#troubleshooting) · [Contributing](CONTRIBUTING.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-dark.png">
@@ -98,12 +98,48 @@ Model calls may send code and conversation context to your selected provider and
 | Add context | Type `@` to reference files, select text to quote it, drag in images or source files, or type `/` to find commands. |
 | Compare approaches | Edit a prompt or regenerate a reply, then use the arrows to switch conversation branches. Branches share the same working directory. Switching conversations does not undo file changes. |
 | Review changes | Expand tool activity to inspect requests and results. Open the file summary for changes in that turn, or use the Git panel to inspect the working tree and switch branches. |
-| Manage models and extensions | Adjust reasoning effort, extended thinking, and permissions in the composer. Use `/model`, `/skills`, `/mcp`, or `/plugins` to manage each feature. |
+| Configure models | Open `/model` to manage providers and models. Adjust reasoning effort, extended thinking, and permissions in the composer. |
+| Manage skills and tools | Use `/skills` to install or run a skill, `/mcp` to connect servers and inspect their tools, and `/plugins` to manage plugins. [See how](#skills-and-mcp-servers). |
 | Check costs | Expand usage below a reply to see the cache hit rate and estimated costs for the turn and the current branch. You can [set custom rates](docs/configuration.md#费用估算). Check your provider's bill for actual charges. |
 
 See the [user guide](docs/usage.md) for keyboard shortcuts, more workflows, and commands that require the CLI.
 
 ![A Claude Code approval prompt showing the proposed edit to SearchBox.tsx before it is applied](docs/images/approval.png)
+
+## Skills and MCP servers
+
+Use a **skill** to give Claude reusable instructions, such as your team's code review checklist. Connect an **MCP server** to give Claude access to tools, such as a browser through Playwright.
+
+### Manage skills
+
+Open **Skills** (技能) in the sidebar or send `/skills` on its own.
+
+1. **Find a skill.** Search [skills.sh](https://skills.sh) under **Discover skills** (发现技能), or select **Import** (导入) to load a Git repository or local folder.
+2. **Preview and install.** Select one or more skills. Review their source, files, and destination before installing them in the current project (`.claude/skills/`) or for your account across all projects.
+3. **Run a skill.** In **My skills** (我的技能), select an available skill to insert its slash command. The controls next to it let you allow automatic use, require manual invocation, expose only its name, or disable it. These settings apply only to the current project, even for personal skills.
+4. **Review updates.** Check for updates and review file changes before applying them. You can update or uninstall a skill here only if cc-web installed it and its files have no local edits.
+
+### Manage MCP servers
+
+Open **MCP servers** (MCP 服务) in the sidebar or send `/mcp` on its own.
+
+1. **Add a server.** Search the official MCP Registry under **Discover servers** (发现服务). To configure one manually, select **Add** (添加) and enter a remote URL or a local command (stdio). You can also paste JSON for one server or import up to 10 at once with an `mcpServers` object.
+2. **Choose a scope.** By default, the connection is private to you in the current project. You can also use it across all your projects or share it with the team through the project's `.mcp.json`. Review the configuration before confirming.
+3. **Check the connection.** Under **Configured** (已配置), open a server to check its status and available tools. Where supported, you can sign in, reconnect, enable or disable the server, edit its configuration, or remove it. For a server supplied by a plugin, manage the plugin through `/plugins`.
+
+> Only install skills and connect servers you trust. Saving an MCP configuration can download and run a local program. In a shared `.mcp.json`, reference secrets with environment variables such as `${TOKEN}`. Keep the actual values out of Git.
+
+<details>
+<summary>View screenshots of skill discovery and the MCP server browser</summary>
+
+<p align="center">
+  <img width="60%" src="docs/images/skills-discover.png" alt="Skill discovery with search, suggested skills, and a Git or local import option">
+  <img width="30%" src="docs/images/mcp-discover-mobile.png" alt="Mobile MCP server discovery with registry search and suggested servers">
+</p>
+
+</details>
+
+See [skills, MCP, and plugin configuration](docs/configuration.md#技能mcp-与插件) for installation records, CLI requirements, and what changes when you save.
 
 ## Startup options
 
