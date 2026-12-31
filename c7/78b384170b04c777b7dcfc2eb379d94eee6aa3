@@ -1,0 +1,31 @@
+src/App.tsx
+  s_26f84d4d8a038a::t_c9846b628025ef 25
+tests/interactions.browser.mjs
+  s_cf3f2579b31667::t_3c9162250da4d3 3,650-656,663,678,707
+src/ClientStatus.tsx
+  s_26f84d4d8a038a::t_66c32cd2740417 3,39-40,43,74-75,77-79,82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "c778b384170b04c777b7dcfc2eb379d94eee6aa3",
+  "prompts": {},
+  "sessions": {
+    "s_26f84d4d8a038a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc3e-ab11-76e1-9a16-7652270a4ef0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    },
+    "s_cf3f2579b31667": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cca0-c689-7b72-a5d7-bfbb4a864323",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    }
+  }
+}
