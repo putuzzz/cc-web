@@ -8,7 +8,7 @@
 
 > **先核对协议。** 自定义服务商需要提供 [Anthropic Messages 兼容接口](https://code.claude.com/docs/en/llm-gateway-connect)。只提供 OpenAI Chat Completions、Responses 或 Gemini 原生协议的地址不能直接填写。可使用 [OpenRouter](https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration) 等提供 Messages 接口的路由及其对应密钥。工具、图片、思考和缓存等支持程度取决于上游模型。
 
-[桌面端服务商配置](images/providers.png) · [手机端深色模式](images/providers-compact.png)
+[桌面端服务商配置](images/providers.png) · [移动端深色模式](images/providers-compact.png)
 
 ### 添加服务商和模型
 
@@ -74,7 +74,7 @@
 
 ## 技能、MCP 与插件
 
-[发现技能](images/skills-discover.png) · [手机端发现服务](images/mcp-discover-mobile.png) · [技术选型记录](skills-mcp-research.md)
+[发现技能](images/skills-discover.png) · [移动端发现服务](images/mcp-discover-mobile.png) · [技术选型记录](skills-mcp-research.md)
 
 - **技能**。从「发现技能」搜索 [skills.sh](https://skills.sh)，或「导入」Git 地址与本机目录。勾选技能后查看来源、文件和写入位置。当前项目写入 `.claude/skills`，通常也会更新 `skills-lock.json`。个人技能写入 Claude Code 的用户技能目录。管理按钮可以调整当前项目的自动使用、手动调用、仅公开名称和停用设置。检查更新时先显示文件差异。工作台使用 [Vercel Skills](https://github.com/vercel-labs/skills/blob/main/docs/api.md) 与本机安装记录 `~/.claude-code-desk/skills.json` 核对来源和内容。仅允许直接更新或卸载由工作台安装且未在本地改动的技能。
 - **MCP 服务**。在「发现服务」查询[官方目录](https://modelcontextprotocol.io/registry/about)，或「添加」远程地址、本地命令、单条 JSON 或含 `mcpServers` 的配置。默认仅自己在当前项目使用。团队配置会写入仓库的 `.mcp.json`，请用 `${TOKEN}` 引用环境变量。私人配置中的密钥可能以明文保存，优先使用 OAuth 或环境变量。支持的服务可以查看工具、重连、启停、修改和移除。编辑远程配置可能需要重新登录。写入 JSON 依赖 Claude Code 2.1.327 及以上的标准输入支持。

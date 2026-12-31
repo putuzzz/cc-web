@@ -2,16 +2,35 @@
 
 **在浏览器里使用本机的 Claude Code。** 打开项目，接着终端里的对话提问，在同一个页面审批命令、核对文件差异、查看用量。
 
-[快速开始](#快速开始) · [使用指南](docs/usage.md) · [模型与配置](docs/configuration.md) · [数据与权限](SECURITY.md) · [参与开发](CONTRIBUTING.md)
+[快速开始](#快速开始) · [移动端预览](#移动端预览) · [使用指南](docs/usage.md) · [模型与配置](docs/configuration.md) · [数据与权限](SECURITY.md) · [参与开发](CONTRIBUTING.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-dark.png">
-  <img src="docs/images/desktop.png" alt="cc-web 首页，左侧按项目展示对话历史，中间是像素插画、问候语和任务输入框">
+  <img src="docs/images/desktop.png" alt="cc-web 桌面端首页，左侧按项目展示对话历史，中间是像素插画、问候语和任务输入框">
 </picture>
 
-[浅色首页](docs/images/desktop.png) · [深色首页](docs/images/desktop-dark.png) · [执行记录](docs/images/conversation.png) · [模型管理](docs/images/providers.png) · [窄屏对话](docs/images/conversation-compact.png) · [窄屏审批](docs/images/approval-compact.png)
+[浅色首页](docs/images/desktop.png) · [深色首页](docs/images/desktop-dark.png) · [执行记录](docs/images/conversation.png) · [模型管理](docs/images/providers.png)
 
 截图使用示例项目、对话和用量数据。cc-web 是独立的社区项目，与 Anthropic 无隶属关系。
+
+## 移动端预览
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/compact.png">
+    <img width="32%" src="docs/images/mobile-home.png" alt="移动端首页，像素插画、问候语和任务输入框">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/conversation-compact.png">
+    <img width="32%" src="docs/images/mobile-conversation.png" alt="移动端对话，展开本轮修改的文件和增删行数">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/approval-compact.png">
+    <img width="32%" src="docs/images/mobile-approval.png" alt="移动端审批，确认写入前核对代码差异">
+  </picture>
+</p>
+
+[移动端首页](docs/images/mobile-home.png) · [移动端对话](docs/images/mobile-conversation.png) · [移动端审批](docs/images/mobile-approval.png) · [对话侧栏](docs/images/history-mobile.png) · [模型管理](docs/images/providers-compact.png) · [用量明细](docs/images/usage-compact.png)
 
 ## 快速开始
 
@@ -48,7 +67,7 @@ npm start
 
 打开 **[http://127.0.0.1:5173](http://127.0.0.1:5173)**，保持终端运行。按 `Ctrl+C` 停止服务。下次直接运行 `npm start`，更新源码后重新安装依赖并构建。
 
-> **仅供本机单人使用。** 打开项目可能加载该目录的钩子和 MCP 服务。Claude Code 可以按权限规则执行命令、改写文件。只打开可信目录，请勿向公网或局域网转发端口。窄屏布局也使用同一台机器上的服务。
+> **仅供本机单人使用。** 打开项目可能加载该目录的钩子和 MCP 服务。Claude Code 可以按权限规则执行命令、改写文件。只打开可信目录，请勿向公网或局域网转发端口。移动端截图展示的是响应式布局，服务仅允许本机访问。
 
 ### 3. 选择项目，开始对话
 
