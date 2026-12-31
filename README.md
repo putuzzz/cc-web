@@ -4,7 +4,10 @@
 
 [快速开始](#快速开始) · [使用指南](docs/usage.md) · [模型与配置](docs/configuration.md) · [数据与权限](SECURITY.md) · [参与开发](CONTRIBUTING.md)
 
-![cc-web 示例项目中，Claude Code 请求编辑文件，审批卡片展示修改前后的代码](docs/images/approval.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-dark.png">
+  <img src="docs/images/desktop.png" alt="cc-web 首页，左侧按项目展示对话历史，中间是像素插画、问候语和任务输入框">
+</picture>
 
 [浅色首页](docs/images/desktop.png) · [深色首页](docs/images/desktop-dark.png) · [执行记录](docs/images/conversation.png) · [模型管理](docs/images/providers.png) · [窄屏对话](docs/images/conversation-compact.png) · [窄屏审批](docs/images/approval-compact.png)
 
@@ -71,6 +74,8 @@ npm start
 | 查看费用 | 展开回复下方的用量，查看缓存命中率、本轮及当前分支累计费用。可[自定义费率](docs/configuration.md#费用估算)，实际金额以服务商账单为准 |
 
 完整操作、快捷键和 CLI 专属命令见[使用指南](docs/usage.md)。
+
+![cc-web 示例项目中，Claude Code 请求编辑文件，审批卡片展示修改前后的代码](docs/images/approval.png)
 
 ## 启动选项
 
