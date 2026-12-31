@@ -1,0 +1,528 @@
+.dialog.dialog-settings {
+  height: min(680px, 90dvh);
+  overflow: hidden;
+}
+@media (min-width: 601px) {
+  .dialog.dialog-settings {
+    width: min(552px, 100vw - 32px);
+    top: 50%;
+  }
+}
+.workbench-settings {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  --pad: 22px;
+}
+.setting-tabs {
+  display: grid;
+  grid-template-columns: 0.83fr 1fr 1fr;
+  flex: none;
+  padding: 3px;
+  margin: 0 var(--pad) 8px;
+  background: var(--soft);
+  border-radius: 11px;
+}
+.setting-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--second);
+  font-size: 13px;
+  border-radius: 8px;
+  min-height: 34px;
+}
+.setting-tabs svg {
+  width: 15px;
+  height: 15px;
+}
+.setting-tabs button[data-state='active'] {
+  background: var(--panel);
+  color: var(--accent-ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 2px 4px #2415070b;
+  font-weight: 550;
+}
+.setting-tabs button[data-state='inactive']:hover {
+  color: var(--fg);
+  background: var(--hover);
+}
+.workbench-settings .results {
+  flex: 1;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 4px var(--pad) 16px;
+}
+.workbench-settings hr {
+  margin: 10px 0;
+}
+.setting-row,
+.setting-link,
+.setting-title,
+.setting-foot {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.5;
+}
+.setting-row {
+  min-height: 51px;
+  padding: 6px 0;
+}
+.setting-row > div {
+  min-width: 0;
+}
+.setting-link {
+  width: calc(100% + 18px);
+  text-align: left;
+  padding: 0 9px;
+  min-height: 47px;
+  margin: 0 -9px;
+  gap: 6px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+.setting-link:hover {
+  background: var(--soft);
+}
+.setting-link span,
+.setting-link svg:only-child {
+  margin-left: auto;
+}
+.setting-link span {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.setting-link svg {
+  color: var(--muted);
+}
+.workbench-settings small,
+.setting-foot {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 3px;
+}
+.setting-choice,
+.setting-input,
+.setting-block textarea {
+  background: var(--soft);
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 13px;
+  width: 148px;
+  max-width: 48%;
+  min-width: 0;
+  min-height: 33px;
+  padding: 6px 10px;
+  flex: none;
+}
+.setting-input,
+.setting-block textarea {
+  border-color: var(--edge);
+  background: var(--panel);
+  outline: none;
+}
+.setting-input:focus,
+.setting-block textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.setting-input[aria-invalid='true'] {
+  border-color: #d55241;
+}
+.setting-row:has([aria-invalid='true']) small {
+  color: var(--accent-ink);
+}
+.setting-input:disabled {
+  background: var(--soft);
+  border-color: var(--line);
+}
+.setting-choice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.setting-choice svg {
+  color: var(--muted);
+}
+.setting-choice:hover,
+.setting-choice[data-state='open'] {
+  background: var(--hover);
+}
+.setting-options {
+  z-index: 350;
+  min-width: var(--radix-select-trigger-width);
+  max-width: min(320px, 100vw - 22px);
+  max-height: min(330px, var(--radix-select-content-available-height));
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.setting-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  gap: 14px;
+  min-height: 34px;
+  font-size: 13px;
+  border-radius: 7px;
+  outline: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.setting-option > span:first-child {
+  min-width: 0;
+}
+.setting-option[data-state='checked'] {
+  color: var(--accent-ink);
+  font-weight: 550;
+}
+.setting-option[data-highlighted] {
+  background: var(--soft);
+}
+.setting-option[data-state='checked'][data-highlighted] {
+  background: var(--tint);
+}
+.setting-option svg {
+  display: block;
+}
+.setting-switch {
+  min-width: 44px;
+  min-height: 38px;
+  display: grid;
+  align-items: center;
+  justify-content: end;
+}
+.setting-switch span {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  width: 35px;
+  height: 21px;
+  background: var(--edge);
+  border-radius: 30px;
+  transition: background 0.15s;
+}
+.setting-switch span::before {
+  content: '';
+  width: 15px;
+  height: 15px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0002;
+  transition: transform 0.15s;
+}
+.setting-switch [data-state='checked'] {
+  background: var(--accent);
+}
+.setting-switch [data-state='checked']::before {
+  transform: translateX(14px);
+}
+.setting-title {
+  margin: 9px 0 6px;
+  min-height: 22px;
+  font-weight: 530;
+}
+.setting-block {
+  padding: 0 0 4px;
+}
+.setting-block textarea {
+  display: block;
+  resize: vertical;
+  min-height: 74px;
+  max-height: 32dvh;
+  width: 100%;
+  max-width: 100%;
+  line-height: 1.55;
+  padding: 9px 10px;
+  margin-bottom: 6px;
+}
+.setting-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.setting-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  justify-content: center;
+  padding: 6px 4px;
+  background: var(--soft);
+  font-size: 13px;
+  border-radius: 8px;
+}
+.setting-tools button:hover {
+  background: var(--hover);
+}
+.setting-tools button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--accent-ink);
+}
+.setting-foot {
+  flex: none;
+  margin: 0 var(--pad);
+  min-height: 49px;
+  padding: 5px 0;
+  display: flex;
+  border-top: 1px solid var(--line);
+  gap: 8px;
+}
+.setting-foot span {
+  margin-right: auto;
+}
+.setting-foot button {
+  flex: none;
+  min-height: 36px;
+}
+.setting-foot button:last-child {
+  color: var(--accent-ink);
+}
+.setting-foot button:hover {
+  text-decoration: underline;
+}
+@media (min-width: 841px) and (pointer: fine) {
+  .setting-execution .setting-row {
+    min-height: 44px;
+    padding: 3px 0;
+  }
+  .setting-execution hr {
+    margin: 8px 0;
+  }
+}
+@media (max-width: 840px), (pointer: coarse) {
+  .workbench-settings {
+    --pad: 16px;
+  }
+  .setting-choice,
+  .setting-option,
+  .setting-tools button,
+  .setting-tabs button,
+  .setting-foot button,
+  .setting-switch {
+    min-height: 42px;
+  }
+  .setting-input,
+  .setting-block textarea {
+    font-size: 16px;
+    min-height: 42px;
+  }
+  .setting-row {
+    min-height: 56px;
+  }
+  .setting-block textarea {
+    min-height: 90px;
+  }
+}
+@media (max-width: 390px) {
+  .setting-tabs svg {
+    display: none;
+  }
+  .setting-tabs {
+    grid-template-columns: 0.7fr 1fr 1fr;
+  }
+  .setting-choice,
+  .setting-input {
+    max-width: 45%;
+    padding: 6px 8px;
+  }
+  .setting-title {
+    gap: 4px;
+  }
+}
+.native-scope {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 var(--pad);
+  flex: none;
+  padding: 2px 0 9px;
+  border-bottom: 1px solid var(--line);
+}
+.native-scope [role='group'] {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.native-scope button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  min-height: 32px;
+  gap: 5px;
+  color: var(--second);
+  font-size: 13px;
+  padding: 0 9px;
+}
+.native-scope svg {
+  width: 15px;
+  height: 15px;
+}
+.native-scope button:not(:disabled):hover {
+  background: var(--soft);
+}
+.native-scope button[aria-pressed='true'],
+.native-scope button[aria-pressed='true']:hover {
+  color: var(--accent-ink);
+  background: var(--tint);
+  font-weight: 560;
+}
+.native-scope > span,
+.native-md {
+  min-width: 0;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.native-scope > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.native-scope > span b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 450;
+}
+.native-scope button.native-refresh {
+  width: 32px;
+  flex: none;
+  color: var(--muted);
+  margin-right: -5px;
+}
+.native-fields {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.native-fields:disabled,
+.native-fields :is(button, .setting-block textarea):disabled {
+  opacity: 0.66;
+}
+.native-notice,
+.native-error {
+  font-size: 13px;
+  line-height: 1.6;
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--second);
+  margin: 8px 0;
+  padding: 8px 12px;
+}
+.native-notice button {
+  font-weight: 550;
+  min-height: 36px;
+  color: var(--accent-ink);
+  margin-right: 14px;
+}
+.native-error {
+  margin: 5px var(--pad);
+  color: var(--accent-ink);
+  background: var(--tint);
+  max-height: 76px;
+  overflow: auto;
+}
+.native-foot button {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 0 5px;
+}
+.native-foot button.native-save {
+  font-weight: 560;
+  padding: 0 16px;
+  min-height: 32px;
+  border-radius: 9px;
+  background: var(--accent-ink);
+  color: var(--panel);
+  text-decoration: none;
+}
+.native-foot .native-save:disabled {
+  background: var(--soft);
+  color: var(--muted);
+}
+.native-foot .native-save:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+@media (min-width: 841px) and (pointer: fine) {
+  .dialog.dialog-settings {
+    height: min(648px, 89dvh);
+    max-height: 90dvh;
+  }
+  .workbench-settings .setting-row {
+    min-height: 45px;
+    padding: 4px 0;
+  }
+  .workbench-settings .setting-link {
+    min-height: 42px;
+  }
+}
+@media (max-width: 840px), (pointer: coarse) {
+  .native-foot button,
+  .native-foot button.native-save,
+  .native-scope button,
+  .native-notice button {
+    min-height: 42px;
+  }
+  .native-scope button.native-refresh {
+    width: 42px;
+  }
+  .native-foot {
+    gap: 4px;
+  }
+}
+@media (max-width: 490px) {
+  .native-scope {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    padding: 0 0 8px;
+  }
+  .native-scope > span {
+    order: 3;
+    flex-basis: 100%;
+    margin: 2px 0 0;
+    text-align: left;
+  }
+  .native-scope .native-refresh {
+    margin-left: auto;
+  }
+  .native-foot button.native-save {
+    padding-inline: 12px;
+  }
+}
+@media (max-height: 480px) {
+  .dialog-settings .dialog-heading {
+    padding-block: 3px;
+  }
+  .native-scope {
+    flex-wrap: nowrap;
+    padding-bottom: 3px;
+  }
+  .native-scope > span {
+    display: none;
+  }
+  .native-scope .native-refresh {
+    margin-left: auto;
+  }
+  .workbench-settings .setting-tabs {
+    margin-bottom: 2px;
+  }
+}

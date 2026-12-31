@@ -1,0 +1,64 @@
+.plugin-manager h2 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.plugin-market {
+  max-width: 46%;
+}
+.plugin-market-menu {
+  width: min(325px, 88vw);
+}
+.plugin-market-menu .menu-item > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.plugin-row .plugin-summary {
+  display: -webkit-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.plugin-page {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 0 var(--pad) env(safe-area-inset-bottom);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.plugin-page button {
+  min-height: 44px;
+}
+.plugin-page button:not(:disabled) {
+  color: var(--accent-ink);
+}
+.plugin-footer button {
+  flex: none;
+}
+.plugin-footer [role='alert'] {
+  color: var(--accent-ink);
+}
+.plugin-confirm b,
+.plugin-confirm label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-block: 8px;
+}
+.plugin-confirm input {
+  width: 16px;
+  height: 16px;
+}
+.plugin-confirm pre {
+  white-space: pre-wrap;
+  user-select: all;
+  color: var(--fg);
+}
+@media (max-width: 365px) {
+  .plugin-market svg:first-child {
+    display: none;
+  }
+}

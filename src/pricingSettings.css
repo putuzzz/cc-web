@@ -1,0 +1,291 @@
+.dialog.dialog-pricing {
+  width: min(510px, 100vw - 28px);
+}
+.results.pricing-settings {
+  padding: 0 21px;
+  font-variant-numeric: tabular-nums;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  scroll-padding-bottom: 110px;
+}
+.price-line,
+.price-add,
+.price-delete,
+.price-presets,
+.price-fx label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+}
+.price-line {
+  width: 100%;
+  justify-content: space-between;
+}
+.price-line strong {
+  font-weight: 560;
+}
+.price-short-unit {
+  display: none;
+}
+.price-line select {
+  min-height: 32px;
+}
+.price-note,
+.price-unit,
+.price-entry small,
+.price-presets {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 6px 0 0;
+}
+.price-heading,
+.price-unit {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 10px;
+}
+.price-add,
+.price-delete,
+.price-note[role='alert'] {
+  color: var(--accent-ink);
+  font-size: 13px;
+}
+.price-add:hover,
+.price-delete:hover {
+  text-decoration: underline;
+}
+.price-delete {
+  margin-right: auto;
+}
+.price-entry {
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--soft);
+  margin: 5px 0;
+  color: var(--second);
+}
+button.price-entry:hover,
+summary.price-entry:hover {
+  background: var(--hover);
+}
+.price-entry span {
+  min-width: 0;
+  flex: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.price-entry .price-model {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.price-entry small {
+  display: block;
+  margin: 0;
+  flex: none;
+}
+.price-current {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 12px;
+}
+.price-current .price-entry {
+  margin: 0;
+  min-height: 38px;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 7px 9px;
+  border-radius: 8px;
+}
+.price-current .price-entry span {
+  color: var(--fg);
+  font-weight: 520;
+}
+.price-current .price-note {
+  margin: 4px 9px 7px;
+}
+.price-current .price-reset {
+  margin-inline: 9px;
+}
+.price-reset .price-note {
+  margin-inline: 0;
+}
+.price-reset .actions {
+  margin: 8px 0;
+}
+.price-reference summary {
+  cursor: pointer;
+  list-style: none;
+}
+.price-reference summary::-webkit-details-marker {
+  display: none;
+}
+.price-reference[open] svg {
+  transform: rotate(90deg);
+}
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 4px 0;
+}
+.price-table th,
+.price-table td {
+  padding: 4px 9px;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+}
+.price-table th {
+  color: var(--muted);
+  font-size: 12px;
+}
+.price-table th:first-child {
+  text-align: left;
+  white-space: nowrap;
+}
+.price-table thead th {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 7px;
+}
+.price-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--second);
+  font-size: 13px;
+  margin-top: 10px;
+}
+.price-presets {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.price-presets .secondary {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+}
+.price-field:last-child {
+  grid-column: 1 / -1;
+}
+.pricing-settings .field {
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.price-fx {
+  margin-top: 8px;
+}
+.price-fx label {
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.price-fx input {
+  max-width: 108px;
+}
+.price-fx button {
+  flex: none;
+  white-space: nowrap;
+}
+.price-fx button:disabled {
+  opacity: 0.55;
+}
+.pricing-settings > .actions,
+.price-footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--panel);
+  padding-block: 14px 17px;
+  margin: 0;
+}
+.price-footer {
+  padding-top: 8px;
+}
+.price-footer .price-note {
+  margin: 0;
+}
+.price-footer .actions {
+  margin-top: 10px;
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .results.pricing-settings {
+    padding-inline: 16px;
+  }
+  .pricing-settings :is(input.field, select) {
+    font-size: 16px;
+    min-height: 42px;
+  }
+  .pricing-settings :is(button, summary),
+  .pricing-settings .price-presets button {
+    min-height: 42px;
+  }
+}
+@media (max-width: 380px) {
+  .pricing-settings .actions .secondary,
+  .pricing-settings .actions .primary {
+    padding-inline: 10px;
+  }
+  .price-presets .secondary {
+    padding-inline: 7px;
+  }
+  .price-table th,
+  .price-table td {
+    padding-inline: 5px;
+  }
+}
+@media (max-height: 620px) {
+  .price-short-unit {
+    display: block;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .price-unit {
+    display: none;
+  }
+  .pricing-settings .price-field {
+    margin-top: 4px;
+    gap: 2px;
+  }
+  .pricing-settings .price-presets {
+    margin-top: 4px;
+  }
+  .pricing-settings > .actions {
+    padding-block: 9px;
+  }
+  .price-footer {
+    padding-bottom: 8px;
+  }
+}
+.pricing-settings[hidden] {
+  display: none;
+}
+.price-connection {
+  font-size: 13px;
+  color: var(--second);
+  margin-block: 8px;
+}
+.price-connection select {
+  max-width: calc(100% - 66px);
+  text-overflow: ellipsis;
+}
+.price-current .price-scope {
+  overflow-wrap: anywhere;
+  margin-block: 5px;
+}
+/* Keep the library mounted (scroll, query and active row) without stacking
+   two visible sheets when pricing was opened from a model. */
+body:has(.dialog-pricing) :is(.dialog-models, .overlay:has(+ .dialog-models)) {
+  visibility: hidden;
+}

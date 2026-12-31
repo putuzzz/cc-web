@@ -1,0 +1,109 @@
+.popover.branch-menu {
+  display: flex;
+  flex-direction: column;
+  width: 338px;
+  max-height: min(472px, var(--radix-popover-content-available-height, 70dvh));
+}
+@media (min-width: 601px) {
+  .dialog.dialog-branches {
+    width: 430px;
+  }
+}
+.dialog-branches .git-picker {
+  padding: 0 10px 10px;
+  max-height: min(470px, 65dvh);
+}
+.git-picker {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.git-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 3px 5px 5px;
+}
+.git-options {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0 2px 3px;
+}
+.git-options section + section {
+  border-top: 1px solid var(--line);
+  margin-top: 5px;
+  padding-top: 4px;
+}
+.git-options .menu-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+.git-options .menu-label span {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.git-options .menu-item {
+  padding-block: 8px;
+  outline-offset: -2px;
+}
+.git-options .menu-item > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.git-options .menu-item:disabled {
+  color: var(--muted);
+  opacity: 1;
+}
+.git-options [aria-current='true']:disabled,
+.git-options [aria-current='true'] svg {
+  background: var(--tint);
+  color: var(--accent-ink);
+  font-weight: 550;
+}
+.git-confirm {
+  padding: 10px;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+}
+.dialog-branches .git-confirm {
+  padding: 0 20px 20px;
+}
+.git-confirm h3 {
+  margin: 0 0 7px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.git-confirm strong {
+  font: 500 14px/1.5 var(--mono);
+  color: var(--accent-ink);
+}
+.git-confirm p,
+.git-notice {
+  font-size: 13px;
+  color: var(--second);
+  line-height: 1.6;
+  margin: 8px 0 0;
+}
+.git-notice {
+  color: var(--accent-ink);
+  background: var(--tint);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 4px;
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .git-picker .menu-item,
+  .git-controls .model-search,
+  .git-controls > button,
+  .git-confirm .actions button {
+    min-height: 44px;
+  }
+  .git-controls .model-search input {
+    font-size: 16px;
+  }
+}

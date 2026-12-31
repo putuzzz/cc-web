@@ -1,0 +1,313 @@
+/* Match the character's 38 × 28 footprint in the 264 × 58 illustration. */
+.landscape-play {
+  position: absolute;
+  left: 50%;
+  top: 58.62%;
+  transform: translate(-50%, -50%);
+  width: 14.4%;
+  height: 48.28%;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  touch-action: manipulation;
+}
+.landscape-play:focus-visible {
+  outline-offset: 4px;
+}
+.landscape .fireflies {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme='dark'] .fireflies {
+    display: inline;
+    transition: opacity 0.6s;
+  }
+  [data-theme='dark'] .firefly {
+    animation: meadow-drift 9s ease-in-out infinite;
+  }
+  /* The parent positions each plant. Its local origin stays rooted in the ground. */
+  .pine-crown,
+  .meadow-flower {
+    --sway: -3deg;
+    animation: meadow-breeze 8s ease-in-out infinite;
+  }
+  .meadow-flower {
+    --sway: -12deg;
+  }
+  .landscape[data-quiet] .fireflies {
+    opacity: 0;
+  }
+  .landscape[data-quiet] :is(.pine-crown, .meadow-flower, .firefly, .clawd-body) {
+    animation-play-state: paused;
+  }
+  .clawd-body {
+    animation: clawd-breathe 4.6s ease-in-out infinite;
+  }
+  [data-theme='dark'] .clawd-body {
+    animation-duration: 6.4s;
+  }
+  .clawd-gaze {
+    transform: var(--look, translate(0, 0));
+    transition: transform 120ms ease-out;
+    transform-origin: 132px 30px;
+  }
+  .landscape[data-quiet] .clawd-gaze {
+    transform: translateY(1.5px) scaleY(0.8);
+    transition-duration: 260ms;
+  }
+  .landscape[data-trick] .clawd-gaze {
+    transform: none;
+  }
+  .clawd .eyes {
+    animation: clawd-blink 8.4s infinite;
+    transform-origin: 132px 30px;
+  }
+  .clawd,
+  .ground-shadow {
+    transform-origin: 132px 48px;
+  }
+  .landscape[data-hello] .clawd {
+    animation: clawd-hop 720ms ease-in-out;
+  }
+  .landscape[data-hello] .ground-shadow {
+    animation: clawd-shadow 720ms ease-in-out;
+  }
+  .landscape[data-trick='leap'] .clawd {
+    animation: clawd-leap 860ms ease-in-out;
+  }
+  .landscape[data-trick='leap'] .ground-shadow {
+    animation: clawd-shadow 860ms ease-in-out;
+  }
+  .jump-stars {
+    transform-origin: 132px 39px;
+    animation: clawd-sparks 860ms ease-out both;
+  }
+  .landscape[data-trick='wave'] .clawd,
+  .landscape[data-trick='heart'] .clawd {
+    animation: clawd-nod 1100ms ease-in-out;
+  }
+  .landscape[data-trick='wave'] .clawd-arm {
+    animation: clawd-wave 1100ms ease-in-out;
+  }
+  .wave-lines {
+    animation: clawd-hello-lines 1100ms step-end both;
+  }
+  .pixel-heart {
+    transform-origin: 132px 13px;
+    animation: clawd-heart 1100ms ease-out both;
+  }
+  .landscape[data-paused] * {
+    animation-play-state: paused !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .landscape .meadow-flower {
+    animation: none;
+  }
+  .fireflies > g:nth-child(2n) {
+    display: none;
+  }
+  .fireflies > g:nth-child(2n) .firefly {
+    animation: none;
+  }
+}
+
+@keyframes meadow-breeze {
+  0%,
+  48%,
+  100% {
+    transform: none;
+  }
+  19% {
+    transform: skewX(var(--sway));
+  }
+  34% {
+    transform: skewX(calc(var(--sway) * 0.45));
+  }
+  68% {
+    transform: skewX(calc(var(--sway) * -0.44));
+  }
+}
+@keyframes meadow-drift {
+  0%,
+  75%,
+  100% {
+    transform: translate(-2px, 1px);
+    opacity: 0;
+  }
+  22% {
+    transform: translate(1px, -3px);
+    opacity: 0.75;
+  }
+  38% {
+    transform: translate(3px, -2px);
+    opacity: 0.2;
+  }
+  52% {
+    transform: translate(4px, -5px);
+    opacity: 0.86;
+  }
+}
+@keyframes clawd-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  46% {
+    transform: translateY(-1px);
+  }
+}
+@keyframes clawd-blink {
+  0%,
+  27%,
+  29.5%,
+  80%,
+  82.5%,
+  85%,
+  87.5%,
+  100% {
+    transform: scaleY(1);
+  }
+  28%,
+  28.5%,
+  81%,
+  81.5%,
+  86%,
+  86.5% {
+    transform: scaleY(0.15);
+  }
+}
+@keyframes clawd-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: scale(1.02, 0.92);
+    animation-timing-function: ease-out;
+  }
+  41% {
+    transform: translateY(-5px);
+    animation-timing-function: ease-in;
+  }
+  65% {
+    transform: scale(1.04, 0.9);
+  }
+  82% {
+    transform: translateY(-1px);
+  }
+}
+@keyframes clawd-leap {
+  0%,
+  100% {
+    transform: none;
+  }
+  13% {
+    transform: scale(1.04, 0.89);
+    animation-timing-function: ease-out;
+  }
+  41% {
+    transform: translateY(-9px);
+    animation-timing-function: ease-in;
+  }
+  65% {
+    transform: scale(1.05, 0.88);
+    animation-timing-function: ease-out;
+  }
+  80% {
+    transform: translateY(-2px);
+    animation-timing-function: ease-in;
+  }
+}
+@keyframes clawd-shadow {
+  0%,
+  15%,
+  65%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  41% {
+    transform: scaleX(0.65);
+    opacity: 0.5;
+  }
+}
+@keyframes clawd-sparks {
+  0%,
+  18% {
+    opacity: 0;
+    transform: translateY(4px) scaleX(0.74);
+  }
+  37% {
+    opacity: 1;
+  }
+  81%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scaleX(1.22);
+  }
+}
+@keyframes clawd-nod {
+  0%,
+  100% {
+    transform: none;
+  }
+  14%,
+  77% {
+    transform: scaleY(0.95);
+  }
+  38%,
+  62% {
+    transform: scaleY(1.03);
+  }
+}
+@keyframes clawd-wave {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  22%,
+  46%,
+  70% {
+    transform: translateY(-7px);
+  }
+  34%,
+  58% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes clawd-hello-lines {
+  0%,
+  29%,
+  53%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  42%,
+  66% {
+    opacity: 1;
+  }
+}
+@keyframes clawd-heart {
+  0%,
+  10% {
+    transform: translateY(3px) scale(0.35);
+    opacity: 0;
+  }
+  32% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(-1px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-7px);
+    opacity: 0;
+  }
+}

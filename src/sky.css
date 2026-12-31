@@ -1,0 +1,136 @@
+/* The cloud banks repeat one viewBox to the left, under the existing edge mask. */
+@media (prefers-reduced-motion: no-preference) {
+  .sky-clouds {
+    animation: sky-drift 180s steps(528) infinite;
+  }
+  .sky-low-clouds {
+    animation-duration: 130s;
+  }
+  .night-sky .sky-clouds {
+    animation-delay: -161s;
+  }
+  .sky-birds {
+    animation: sky-flight 38s linear -5.9s infinite;
+  }
+  .sky-birds path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sky-wings 2.6s step-end infinite;
+  }
+  .sky-birds path + path {
+    animation-duration: 2.15s;
+    animation-delay: -0.72s;
+  }
+  .sky-meteor {
+    animation: sky-streak 32s linear -23s infinite;
+  }
+  .sky-stars path:nth-child(n + 3),
+  .sparkles path {
+    animation: sky-glint 5.8s ease-in-out infinite;
+  }
+  .sky-stars path:last-child,
+  .sparkles path:nth-child(2) {
+    animation-duration: 7.1s;
+    animation-delay: -3.1s;
+  }
+  .sparkles path:nth-child(3) {
+    animation-delay: -1.3s;
+  }
+  .sparkles path:nth-child(4) {
+    animation-duration: 4.6s;
+    animation-delay: -4.1s;
+  }
+  .sky-birds,
+  .sparkles {
+    transition: opacity 0.45s ease;
+  }
+  .landscape[data-quiet] :is(.sky-clouds, .sky-birds, .sky-birds path, .sky-stars path, .sparkles path) {
+    animation-play-state: paused;
+  }
+  .landscape[data-quiet] :is(.sky-birds, .sparkles) {
+    opacity: 0.55;
+  }
+  .landscape[data-quiet] .sky-meteor {
+    animation-play-state: paused;
+    visibility: hidden;
+  }
+  /* SVG descendants can keep ticking even when their parent group is hidden. */
+  [data-theme='dark'] .day-sky *,
+  :root:not([data-theme='dark']) .night-sky * {
+    animation: none;
+  }
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .sky-low-clouds,
+  .sky-meteor {
+    animation: none;
+  }
+}
+@keyframes sky-drift {
+  to {
+    transform: translateX(264px);
+  }
+}
+@keyframes sky-flight {
+  from {
+    transform: translate(-112px, -3px);
+  }
+  15% {
+    transform: translate(-15px, 0);
+  }
+  20% {
+    transform: translate(15px, -7px);
+  }
+  24% {
+    transform: translate(40px, -8px);
+  }
+  29% {
+    transform: translate(70px, -7px);
+  }
+  34% {
+    transform: translate(101px, 0);
+  }
+  46%,
+  to {
+    transform: translate(185px, -2px);
+  }
+}
+/* Three wing beats followed by a longer glide. */
+@keyframes sky-wings {
+  6%,
+  20%,
+  34% {
+    transform: scaleY(-1);
+  }
+  13%,
+  27%,
+  41% {
+    transform: none;
+  }
+}
+@keyframes sky-streak {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  0.65% {
+    opacity: 0.9;
+  }
+  3%,
+  100% {
+    opacity: 0;
+    transform: translate(-36px, 18px);
+  }
+}
+@keyframes sky-glint {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  42% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.42;
+  }
+}

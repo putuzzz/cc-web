@@ -1,0 +1,389 @@
+.conversation .compose-area {
+  padding: 8px 0 max(16px, env(safe-area-inset-bottom));
+}
+.conversation .compose-area .composer {
+  padding: 14px 12px 10px;
+  border-radius: 17px;
+}
+.conversation .compose-area .composer:not(:focus-within) {
+  box-shadow:
+    0 4px 16px #452e170c,
+    0 1px 3px #452e1706;
+}
+.conversation .composer-tools {
+  margin-top: 10px;
+}
+@container (max-width:840px) {
+  .conversation .compose-area {
+    padding-block: 6px max(10px, env(safe-area-inset-bottom));
+  }
+  .conversation .compose-area .composer {
+    padding: 10px 9px 8px;
+    border-radius: 16px;
+  }
+  .conversation .compose-area textarea {
+    padding: 3px 6px;
+  }
+  .conversation .composer-tools {
+    margin-top: 6px;
+  }
+}
+@container (max-width:360px) {
+  /* Autosize measures the placeholder at the larger input font size. */
+  .conversation .compose-area textarea:placeholder-shown {
+    max-height: 32px;
+  }
+}
+@media (max-height: 480px) {
+  .conversation .compose-area {
+    padding-block: 6px max(6px, env(safe-area-inset-bottom));
+  }
+}
+.thread:not([data-dragging]) .drop-target,
+.attachments:empty {
+  display: none;
+}
+.matches .empty-matches {
+  display: block;
+  padding: 10px;
+}
+.attachments .dictate.active {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.quote-toolbar button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+}
+.quote-draft,
+.quote-sent {
+  min-width: 0;
+  margin: 1px 0 8px;
+  padding: 1px 0 1px 10px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--second);
+}
+.quote-sent {
+  max-height: 9em;
+  overflow: auto;
+}
+.quote-draft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.quote-draft span {
+  flex: 1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.quote-draft button {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.composer .matches {
+  max-height: min(var(--match-height, 34dvh), 320px);
+  overflow-y: auto;
+}
+.composer[data-matches='below'] .matches {
+  top: calc(100% + 7px);
+  bottom: auto;
+}
+.matches .file-match {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  text-align: left;
+  row-gap: 2px;
+}
+.matches .file-match b {
+  color: var(--fg);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.file-match small {
+  unicode-bidi: plaintext;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+}
+.match-notice,
+.draft-errors {
+  font-size: 12px;
+  color: var(--second);
+  padding: 6px 9px;
+  overflow-wrap: anywhere;
+}
+.draft-errors {
+  max-height: 90px;
+  overflow: auto;
+}
+.draft-errors summary {
+  cursor: pointer;
+}
+.match-notice button,
+.draft-errors button,
+.queue-note button,
+.recovery button,
+.quiet button,
+.search-info button {
+  display: inline-flex;
+  width: auto;
+  color: var(--accent-ink);
+  padding: 4px 7px;
+  font-weight: 540;
+  white-space: nowrap;
+}
+.draft-file {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+.attachments .draft-file button {
+  border: none;
+  background: transparent;
+  min-width: 0;
+}
+.attachments .draft-file button:hover,
+.context-check:hover,
+.queue-send:hover,
+.queue-note button:hover,
+.recovery button:hover {
+  background: var(--hover);
+}
+.attachments .draft-file button:last-of-type {
+  padding-inline: 6px;
+  min-width: 28px;
+  justify-content: center;
+}
+.context-list {
+  max-height: none;
+  margin: 5px 10px 10px;
+}
+.preview-attachment img {
+  max-width: 100%;
+  max-height: 60dvh;
+  object-fit: contain;
+}
+.preview-attachment pre,
+.history-preview section {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.preview-attachment .padded {
+  overflow-y: auto;
+}
+.context-check,
+.queue-send {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 520;
+  border-radius: 8px;
+  padding: 5px 8px;
+  color: var(--second);
+  margin-bottom: 5px;
+  background: var(--soft);
+}
+.queue-send {
+  margin: 6px 0 0 auto;
+  color: var(--accent-ink);
+}
+.run-settings {
+  max-height: min(130px, 23dvh);
+  overflow: auto;
+  padding: 0 10px;
+  font-size: 12px;
+  color: var(--second);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  margin-bottom: 5px;
+}
+.run-settings summary {
+  cursor: pointer;
+  padding-block: 5px;
+}
+.queue-note,
+.recovery {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  margin: 0 0 6px;
+  color: var(--second);
+  background: var(--soft);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.queue-note span {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.queue-note small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.recovery {
+  align-items: flex-start;
+  flex-direction: column;
+  padding: 12px 14px;
+  gap: 6px;
+  font-size: 13px;
+}
+.recovery button {
+  white-space: normal;
+  max-width: 100%;
+  word-break: break-all;
+}
+.recovery strong {
+  color: var(--fg);
+}
+.composer-tools .choice.mode .short-mode {
+  display: none;
+}
+@container (max-width:640px) {
+  .composer-tools .choice.mode .full-mode,
+  .composer-tools .choice.mode svg:last-child {
+    display: none;
+  }
+  .composer-tools .choice.mode .short-mode,
+  .composer-tools:has(.inference) .choice.mode span.short-mode {
+    display: block;
+  }
+  .composer-tools .choice.mode svg:first-child,
+  .composer-tools:has(.inference) .choice.mode svg:first-child {
+    display: block;
+    width: 15px;
+    height: 15px;
+  }
+  .composer-tools .choice.mode,
+  .composer-tools:has(.inference) .choice.mode {
+    width: auto;
+    min-width: 46px;
+    gap: 3px;
+  }
+}
+@media (pointer: coarse) {
+  .attachments .draft-file button:last-of-type,
+  .quote-draft button,
+  .context-check,
+  .queue-send,
+  .queue-note button,
+  .recovery button {
+    min-width: 42px;
+    min-height: 42px;
+  }
+}
+@media (max-height: 510px) {
+  .thread.home:has(.matches) {
+    justify-content: flex-end;
+    padding-block: 0 6px;
+  }
+  .home:has(.matches) .welcome {
+    display: none;
+  }
+  .composer:has(.matches) .attachments {
+    max-height: 34px;
+  }
+  .composer:has(.matches) textarea {
+    max-height: 58px !important;
+  }
+  .composer .matches button {
+    padding-block: 6px;
+  }
+  .composer:has(.matches) .draft-errors {
+    max-height: 26px;
+  }
+}
+.draft-file button:first-child > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.thread.home:has(.matches) {
+  overflow: visible;
+}
+@media (max-height: 510px) {
+  .composer:has(.matches) .context-check {
+    margin: 0;
+    padding: 2px 6px;
+    min-height: 30px;
+  }
+  .composer:has(.matches) .attachments {
+    display: none;
+  }
+  .thread.home:has(.matches) {
+    padding-top: 0;
+    justify-content: flex-end;
+  }
+  .matches .file-match small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 360px) {
+  .thread.home:has(.context-check, .draft-file) {
+    padding-block: 0;
+  }
+  .thread.home:has(.context-check, .draft-file) .welcome {
+    display: none;
+  }
+}
+@media (max-width: 460px) {
+  .matches button[data-command] {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr);
+    gap: 3px 7px;
+  }
+  .matches button[data-command] b {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: none;
+  }
+  .matches button[data-command] span {
+    grid-column: 2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-height: 450px) {
+  .matches button[data-command] b {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: none;
+  }
+  .matches button[data-command] span {
+    display: none;
+  }
+}

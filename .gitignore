@@ -1,0 +1,27 @@
+# Dependencies, builds and local test reports
+node_modules/
+dist/
+coverage/
+.playwright/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# OS, editors and local logs
+.DS_Store
+Thumbs.db
+.idea/
+*.log
+
+# Local authentication and per-user Claude Code settings
+.env*
+!.env.example
+.npmrc
+*.key
+*.pem
+*.p12
+.claude/settings.local.json
+.claude-code-desk/
+.claude.json
+.mcp.json
+CLAUDE.local.md
