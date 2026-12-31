@@ -1,0 +1,25 @@
+SECURITY.md
+  s_cf3f2579b31667::t_87f010879fc9e5 3
+docs/configuration.md
+  s_cf3f2579b31667::t_2033c040a435c8 3
+docs/usage.md
+  s_cf3f2579b31667::t_e023fab8cfb855 3
+CONTRIBUTING.md
+  s_cf3f2579b31667::t_af7ba84f4a62c7 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "acaac97a7be4da9255f4d70892e1fd84382f0956",
+  "prompts": {},
+  "sessions": {
+    "s_cf3f2579b31667": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cca0-c689-7b72-a5d7-bfbb4a864323",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "putuzzz <71965630+putuzzz@users.noreply.github.com>"
+    }
+  }
+}
